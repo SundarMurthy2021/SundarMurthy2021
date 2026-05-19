@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amma Foods & Pickles – Homemade Mango Pickle | Home Delivery</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1a5c2a;
+    --green-light: #2d8a42;
+    --yellow: #f5c518;
+    --yellow-warm: #e8a800;
+    --red: #c0392b;
+    --red-dark: #8b1a1a;
+    --cream: #fdf6e3;
+    --brown: #5c3317;
+    --white: #ffffff;
+    --text-dark: #1a0a00;
+    --wa: #25d366;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #0d0d0d;
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at top left, #1a5c2a 0%, #0a2e12 40%, #0d0d0d 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px 60px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(245,197,24,0.12) 0%, transparent 50%),
+      radial-gradient(circle at 10% 80%, rgba(192,57,43,0.15) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  /* Floating leaves */
+  .leaf { position: absolute; opacity: 0.15; animation: floatLeaf linear infinite; }
+  .leaf:nth-child(1) { top: 10%; left: 5%; font-size: 3rem; animation-duration: 8s; animation-delay: 0s; }
+  .leaf:nth-child(2) { top: 20%; right: 8%; font-size: 4rem; animation-duration: 10s; animation-delay: -3s; }
+  .leaf:nth-child(3) { bottom: 30%; left: 3%; font-size: 2.5rem; animation-duration: 7s; animation-delay: -5s; }
+  .leaf:nth-child(4) { bottom: 15%; right: 5%; font-size: 3.5rem; animation-duration: 9s; animation-delay: -2s; }
+  @keyframes floatLeaf {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(15deg); }
+    100% { transform: translateY(0) rotate(0deg); }
+  }
+
+  .hero-badge {
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    border: 2px solid var(--yellow);
+    border-radius: 50px;
+    padding: 8px 24px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 20px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    font-weight: 900;
+    text-align: center;
+    line-height: 1.05;
+    animation: fadeDown 0.9s ease 0.1s both;
+  }
+
+  .hero-title .yellow { color: var(--yellow); font-style: italic; }
+  .hero-title .white { color: var(--white); }
+
+  .hero-sub {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    color: var(--yellow-warm);
+    margin-top: 8px;
+    text-align: center;
+    animation: fadeDown 1s ease 0.2s both;
+  }
+
+  .hero-img-wrap {
+    position: relative;
+    margin: 30px 0;
+    animation: zoomIn 1.1s ease 0.3s both;
+  }
+
+  .hero-img-wrap img {
+    width: min(520px, 88vw);
+    border-radius: 24px;
+    box-shadow:
+      0 0 0 4px var(--yellow),
+      0 0 60px rgba(245,197,24,0.4),
+      0 30px 80px rgba(0,0,0,0.6);
+    display: block;
+  }
+
+  .hero-img-wrap .badge-float {
+    position: absolute;
+    background: linear-gradient(135deg, var(--red), #e74c3c);
+    border: 3px solid var(--yellow);
+    border-radius: 50%;
+    width: 90px; height: 90px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.2;
+    animation: spin-slow 8s linear infinite;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+  .badge-float-1 { top: -20px; right: -20px; }
+  .badge-float-2 { bottom: -15px; left: -20px; background: linear-gradient(135deg, var(--green), var(--green-light)); }
+  .badge-float .big { font-size: 1rem; font-weight: 900; display: block; color: var(--yellow); }
+  @keyframes spin-slow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+  .hero-pills {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    justify-content: center;
+    margin-bottom: 28px;
+    animation: fadeUp 1s ease 0.4s both;
+  }
+
+  .pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(245,197,24,0.3);
+    border-radius: 30px;
+    padding: 8px 18px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    display: flex; align-items: center; gap: 6px;
+    backdrop-filter: blur(4px);
+    transition: all 0.3s;
+  }
+  .pill:hover { background: rgba(245,197,24,0.15); border-color: var(--yellow); }
+  .pill span { font-size: 1.1rem; }
+
+  .hero-cta {
+    display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 1s ease 0.5s both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--yellow), var(--yellow-warm));
+    color: var(--text-dark);
+    border: none;
+    border-radius: 50px;
+    padding: 16px 36px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    box-shadow: 0 8px 30px rgba(245,197,24,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(245,197,24,0.5); }
+
+  .btn-wa {
+    background: linear-gradient(135deg, var(--wa), #1db954);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 16px 36px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    box-shadow: 0 8px 30px rgba(37,211,102,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-wa:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(37,211,102,0.5); }
+
+  @keyframes fadeDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes fadeUp   { from { opacity:0; transform:translateY(20px); }  to { opacity:1; transform:translateY(0); } }
+  @keyframes zoomIn   { from { opacity:0; transform:scale(0.85); }       to { opacity:1; transform:scale(1); } }
+
+  /* ===== SCROLLING TICKER ===== */
+  .ticker {
+    background: linear-gradient(90deg, var(--red-dark), var(--red), var(--red-dark));
+    padding: 12px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    border-top: 2px solid var(--yellow);
+    border-bottom: 2px solid var(--yellow);
+  }
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 20s linear infinite;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+  }
+  .ticker-inner span { margin: 0 40px; }
+  .ticker-inner .dot { color: var(--yellow); font-size: 1.2rem; vertical-align: middle; }
+  @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  /* ===== PRODUCTS SECTION ===== */
+  .section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+
+  .section-label {
+    text-align: center;
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--yellow);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 50px;
+    line-height: 1.2;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+  }
+
+  .product-card {
+    background: linear-gradient(145deg, #1a1a1a, #111);
+    border: 1px solid rgba(245,197,24,0.2);
+    border-radius: 24px;
+    overflow: hidden;
+    transition: transform 0.35s, box-shadow 0.35s;
+    cursor: pointer;
+    position: relative;
+  }
+  .product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 60px rgba(245,197,24,0.2);
+    border-color: var(--yellow);
+  }
+  .product-card .card-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s;
+  }
+  .product-card:hover .card-img { transform: scale(1.05); }
+
+  .card-img-placeholder {
+    width: 100%; height: 220px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem;
+    background: linear-gradient(135deg, #1a3a1a, #0d2010);
+  }
+
+  .card-body { padding: 22px 22px 24px; }
+
+  .card-tag {
+    background: rgba(245,197,24,0.15);
+    border: 1px solid rgba(245,197,24,0.4);
+    color: var(--yellow);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: 20px;
+    padding: 3px 12px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .card-desc {
+    font-size: 0.85rem;
+    color: #bbb;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .card-price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--yellow);
+    font-family: 'Playfair Display', serif;
+  }
+  .card-price span { font-size: 0.85rem; color: #888; font-family: 'Poppins', sans-serif; font-weight: 400; }
+
+  .card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .btn-order {
+    background: linear-gradient(135deg, var(--yellow), var(--yellow-warm));
+    color: var(--text-dark);
+    border: none;
+    border-radius: 30px;
+    padding: 10px 22px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-order:hover { transform: scale(1.05); box-shadow: 0 4px 20px rgba(245,197,24,0.4); }
+
+  .stars { color: var(--yellow); font-size: 0.85rem; }
+
+  /* ===== WHY CHOOSE US ===== */
+  .why-section {
+    background: linear-gradient(135deg, #0e2b14 0%, #0d0d0d 100%);
+    padding: 80px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .why-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(245,197,24,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 28px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .why-card {
+    text-align: center;
+    padding: 32px 20px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(245,197,24,0.1);
+    border-radius: 20px;
+    transition: all 0.3s;
+  }
+  .why-card:hover {
+    background: rgba(245,197,24,0.05);
+    border-color: rgba(245,197,24,0.3);
+    transform: translateY(-5px);
+  }
+
+  .why-icon { font-size: 2.5rem; margin-bottom: 14px; display: block; }
+  .why-title { font-weight: 700; font-size: 1rem; margin-bottom: 8px; color: var(--yellow); }
+  .why-text { font-size: 0.82rem; color: #aaa; line-height: 1.6; }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonials { padding: 80px 20px; max-width: 1100px; margin: 0 auto; }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .testi-card {
+    background: linear-gradient(145deg, #1c1c1c, #151515);
+    border: 1px solid rgba(245,197,24,0.15);
+    border-radius: 20px;
+    padding: 28px;
+    position: relative;
+  }
+  .testi-card::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--yellow);
+    opacity: 0.2;
+    position: absolute;
+    top: 10px; left: 20px;
+    line-height: 1;
+  }
+
+  .testi-text { font-size: 0.9rem; color: #ccc; line-height: 1.7; margin-bottom: 18px; position: relative; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--green), var(--yellow-warm)); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem; color: white; flex-shrink: 0; }
+  .testi-name { font-weight: 600; font-size: 0.9rem; }
+  .testi-loc { font-size: 0.75rem; color: #888; }
+
+  /* ===== ORDER FORM ===== */
+  .order-section {
+    background: linear-gradient(135deg, #1a0500 0%, #0d0d0d 60%, #0e1a05 100%);
+    padding: 80px 20px;
+    position: relative;
+  }
+  .order-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f5c518' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .order-wrapper {
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .order-form {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(245,197,24,0.25);
+    border-radius: 28px;
+    padding: 48px 40px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 30px 100px rgba(0,0,0,0.5);
+  }
+
+  @media (max-width: 520px) { .order-form { padding: 30px 20px; } }
+
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .form-sub {
+    font-family: 'Dancing Script', cursive;
+    color: var(--yellow);
+    text-align: center;
+    font-size: 1.1rem;
+    margin-bottom: 32px;
+  }
+
+  .form-row { margin-bottom: 20px; }
+  .form-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #bbb;
+    margin-bottom: 8px;
+  }
+
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 0.95rem;
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--yellow);
+    box-shadow: 0 0 0 3px rgba(245,197,24,0.12);
+  }
+  .form-select option { background: #1a1a1a; }
+  .form-textarea { resize: vertical; min-height: 90px; }
+
+  .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 480px) { .form-grid-2 { grid-template-columns: 1fr; } }
+
+  .form-note {
+    font-size: 0.78rem;
+    color: #888;
+    margin-top: 6px;
+  }
+
+  .submit-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--wa), #1db954);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    padding: 18px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    box-shadow: 0 8px 30px rgba(37,211,102,0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 8px;
+  }
+  .submit-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(37,211,102,0.45); }
+  .submit-btn .wa-icon { font-size: 1.3rem; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #080808;
+    border-top: 1px solid rgba(245,197,24,0.15);
+    padding: 40px 20px 30px;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.2rem;
+    color: var(--yellow);
+    margin-bottom: 6px;
+  }
+  .footer-tagline { color: #888; font-size: 0.85rem; margin-bottom: 20px; }
+  .footer-contact { font-size: 0.9rem; color: #ccc; margin-bottom: 20px; }
+  .footer-contact strong { color: var(--yellow); }
+  .footer-copy { font-size: 0.75rem; color: #555; }
+
+  /* ===== CHATBOT ===== */
+  .chat-launcher {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 9999;
+  }
+
+  .chat-bubble {
+    width: 64px; height: 64px;
+    background: linear-gradient(135deg, var(--red), #e74c3c);
+    border: 3px solid var(--yellow);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    box-shadow: 0 8px 30px rgba(192,57,43,0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: pulse-chat 2.5s ease-in-out infinite;
+  }
+  .chat-bubble:hover { transform: scale(1.1); }
+  @keyframes pulse-chat {
+    0%, 100% { box-shadow: 0 8px 30px rgba(192,57,43,0.5); }
+    50% { box-shadow: 0 8px 50px rgba(245,197,24,0.6); }
+  }
+
+  .chat-notif {
+    position: absolute;
+    top: -4px; right: -4px;
+    background: var(--yellow);
+    color: var(--text-dark);
+    font-size: 0.65rem;
+    font-weight: 700;
+    border-radius: 50%;
+    width: 20px; height: 20px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .chat-window {
+    position: fixed;
+    bottom: 110px;
+    right: 28px;
+    width: min(380px, calc(100vw - 40px));
+    max-height: 580px;
+    background: #141414;
+    border: 1px solid rgba(245,197,24,0.3);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    z-index: 9998;
+    display: flex;
+    flex-direction: column;
+    transform: scale(0.8) translateY(20px);
+    transform-origin: bottom right;
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), opacity 0.25s ease;
+  }
+  .chat-window.open {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .chat-header {
+    background: linear-gradient(135deg, var(--green-light), var(--green));
+    padding: 18px 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .chat-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--yellow);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    border: 2px solid rgba(255,255,255,0.3);
+  }
+  .chat-header-info .chat-name { font-weight: 700; font-size: 0.95rem; }
+  .chat-header-info .chat-status { font-size: 0.75rem; opacity: 0.8; display: flex; align-items: center; gap: 4px; }
+  .chat-header-info .dot-online { width: 7px; height: 7px; background: #7eff7e; border-radius: 50%; display: inline-block; }
+  .chat-close {
+    margin-left: auto;
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: white;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .chat-close:hover { background: rgba(255,255,255,0.3); }
+
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    scroll-behavior: smooth;
+  }
+  .chat-messages::-webkit-scrollbar { width: 4px; }
+  .chat-messages::-webkit-scrollbar-track { background: transparent; }
+  .chat-messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
+
+  .msg {
+    max-width: 85%;
+    animation: msgIn 0.3s ease both;
+  }
+  @keyframes msgIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  .msg.bot { align-self: flex-start; }
+  .msg.user { align-self: flex-end; }
+
+  .msg-bubble {
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+  .msg.bot .msg-bubble {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-bottom-left-radius: 4px;
+    color: #e0e0e0;
+  }
+  .msg.user .msg-bubble {
+    background: linear-gradient(135deg, var(--green-light), var(--green));
+    border-bottom-right-radius: 4px;
+    color: white;
+  }
+
+  .msg-time { font-size: 0.65rem; color: #555; margin-top: 4px; text-align: right; }
+  .msg.bot .msg-time { text-align: left; }
+
+  .chat-options {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    padding: 0 20px 16px;
+  }
+  .chat-opt-btn {
+    background: rgba(245,197,24,0.1);
+    border: 1px solid rgba(245,197,24,0.35);
+    color: var(--yellow);
+    border-radius: 20px;
+    padding: 7px 14px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+  }
+  .chat-opt-btn:hover { background: rgba(245,197,24,0.2); transform: scale(1.03); }
+
+  .chat-input-row {
+    display: flex;
+    gap: 10px;
+    padding: 14px 16px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.02);
+  }
+  .chat-input {
+    flex: 1;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 10px 16px;
+    font-size: 0.875rem;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .chat-input:focus { border-color: var(--yellow); }
+  .chat-input::placeholder { color: #555; }
+
+  .chat-send {
+    background: linear-gradient(135deg, var(--yellow), var(--yellow-warm));
+    border: none;
+    border-radius: 50%;
+    width: 42px; height: 42px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    color: var(--text-dark);
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  .chat-send:hover { transform: scale(1.08); }
+
+  /* WhatsApp floating button */
+  .wa-float {
+    position: fixed;
+    bottom: 110px;
+    left: 28px;
+    z-index: 9999;
+    background: var(--wa);
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    text-decoration: none;
+    box-shadow: 0 6px 25px rgba(37,211,102,0.4);
+    animation: pulse-wa 2s ease-in-out infinite;
+    transition: transform 0.2s;
+  }
+  .wa-float:hover { transform: scale(1.12); }
+  @keyframes pulse-wa {
+    0%, 100% { box-shadow: 0 6px 25px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 6px 45px rgba(37,211,102,0.65); }
+  }
+
+  /* ===== SUCCESS TOAST ===== */
+  .toast {
+    position: fixed;
+    top: 24px; right: 24px;
+    background: linear-gradient(135deg, var(--green-light), var(--green));
+    border: 1px solid var(--yellow);
+    border-radius: 14px;
+    padding: 16px 22px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    z-index: 99999;
+    transform: translateY(-100px);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    max-width: 340px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- Floating WA Button -->
+<a class="wa-float" href="https://wa.me/919440743111" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="leaf">🍃</div>
+  <div class="leaf">🌿</div>
+  <div class="leaf">🍃</div>
+  <div class="leaf">🌿</div>
+
+  <div class="hero-badge">🏠 100% Homemade · Free Home Delivery</div>
+
+  <h1 class="hero-title">
+    <span class="yellow">Amma's</span><br>
+    <span class="white">Mango Pickle</span>
+  </h1>
+  <p class="hero-sub">Made with Love • Tastes like Home! 🏡</p>
+
+  <div class="hero-img-wrap">
+    <img
+      src="https://source.unsplash.com/featured/560x420/?mango,pickle,achar,indian"
+      alt="Authentic Mango Pickle"
+      onerror="this.parentElement.querySelector('.fallback').style.display='flex';this.style.display='none';"
+    />
+    <div class="fallback card-img-placeholder" style="display:none;border-radius:24px;border:4px solid var(--yellow);">🥭</div>
+    <div class="badge-float badge-float-1">
+      <span class="big">NO</span>PRESERVA-TIVES
+    </div>
+    <div class="badge-float badge-float-2">
+      <span class="big">100%</span>NATURAL
+    </div>
+  </div>
+
+  <div class="hero-pills">
+    <div class="pill"><span>🌿</span> Traditional Recipe</div>
+    <div class="pill"><span>🥭</span> Handpicked Mangoes</div>
+    <div class="pill"><span>🚫</span> No Preservatives</div>
+    <div class="pill"><span>🏠</span> 100% Home-made</div>
+    <div class="pill"><span>🛵</span> Home Delivery</div>
+  </div>
+
+  <div class="hero-cta">
+    <a href="#order" class="btn-primary">🛒 Order Now</a>
+    <a href="https://wa.me/919440743111?text=Hi!%20I%20want%20to%20order%20pickles%20from%20Amma%20Foods" target="_blank" class="btn-wa">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp Us
+    </a>
+  </div>
+</section>
+
+<!-- ===== TICKER ===== -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>🥭 Authentic Mango Pickle</span><span class="dot">✦</span>
+    <span>🫙 Ginger Oil by ASBRAND</span><span class="dot">✦</span>
+    <span>🚚 Free Home Delivery</span><span class="dot">✦</span>
+    <span>📞 Contact: 9440743111</span><span class="dot">✦</span>
+    <span>❤️ Made with Love by Amma</span><span class="dot">✦</span>
+    <span>🌿 No Preservatives · 100% Natural</span><span class="dot">✦</span>
+    <span>🥭 Authentic Mango Pickle</span><span class="dot">✦</span>
+    <span>🫙 Ginger Oil by ASBRAND</span><span class="dot">✦</span>
+    <span>🚚 Free Home Delivery</span><span class="dot">✦</span>
+    <span>📞 Contact: 9440743111</span><span class="dot">✦</span>
+    <span>❤️ Made with Love by Amma</span><span class="dot">✦</span>
+    <span>🌿 No Preservatives · 100% Natural</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- ===== PRODUCTS ===== -->
+<div style="background: #0d0d0d; padding: 80px 20px 0;">
+  <div style="text-align:center;" class="section-label">Our Products</div>
+  <h2 class="section-title" style="max-width:800px;margin:10px auto 50px;">Straight from <span style="color:var(--yellow);font-style:italic;">Amma's Kitchen</span> to Your Doorstep</h2>
+</div>
+
+<div style="background:#0d0d0d;">
+<div class="section" style="padding-top:0;">
+  <div class="products-grid">
+
+    <div class="product-card">
+      <div class="card-img-placeholder">🥭</div>
+      <div class="card-body">
+        <div class="card-tag">Bestseller</div>
+        <div class="card-title">Mango Pickle – Classic</div>
+        <div class="card-desc">Handpicked raw mangoes, traditional spices, pure oil. No preservatives. Just like Amma makes it.</div>
+        <div class="card-footer">
+          <div>
+            <div class="card-price">₹180 <span>/ 250g</span></div>
+            <div class="stars">★★★★★ 4.9</div>
+          </div>
+          <button class="btn-order" onclick="openOrderWithProduct('Mango Pickle – Classic')">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="card-img-placeholder">🌶️</div>
+      <div class="card-body">
+        <div class="card-tag">Spicy</div>
+        <div class="card-title">Mango Pickle – Hot & Spicy</div>
+        <div class="card-desc">For the bold hearts — extra red chilli, tangy raw mango, aromatic mustard seeds. Seriously fiery.</div>
+        <div class="card-footer">
+          <div>
+            <div class="card-price">₹200 <span>/ 250g</span></div>
+            <div class="stars">★★★★★ 4.8</div>
+          </div>
+          <button class="btn-order" onclick="openOrderWithProduct('Mango Pickle – Hot & Spicy')">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="card-img-placeholder">🎁</div>
+      <div class="card-body">
+        <div class="card-tag">Value Pack</div>
+        <div class="card-title">Combo Pack – Pickle + Oil</div>
+        <div class="card-desc">Get one jar each of our Classic Mango Pickle + ASBRAND Ginger Oil. Best value for gifting!</div>
+        <div class="card-footer">
+          <div>
+            <div class="card-price">₹499 <span>/ combo</span></div>
+            <div class="stars">★★★★★ 5.0</div>
+          </div>
+          <button class="btn-order" onclick="openOrderWithProduct('Combo Pack – Pickle + Oil')">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- ===== WHY CHOOSE US ===== -->
+<div class="why-section">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label">Why Amma?</div>
+    <h2 class="section-title" style="margin-bottom:40px;">Taste the <span style="color:var(--yellow);font-style:italic;">Difference</span></h2>
+    <div class="why-grid">
+      <div class="why-card"><span class="why-icon">🌿</span><div class="why-title">No Preservatives</div><div class="why-text">Pure, natural ingredients. No chemicals. No shortcuts. Ever.</div></div>
+      <div class="why-card"><span class="why-icon">🥭</span><div class="why-title">Handpicked Mangoes</div><div class="why-text">Only the best seasonal raw mangoes go into every jar.</div></div>
+      <div class="why-card"><span class="why-icon">📜</span><div class="why-title">Traditional Recipe</div><div class="why-text">Secret family recipe passed down through generations.</div></div>
+      <div class="why-card"><span class="why-icon">🏠</span><div class="why-title">100% Home-made</div><div class="why-text">Prepared fresh in small batches with full love and care.</div></div>
+      <div class="why-card"><span class="why-icon">🚚</span><div class="why-title">Home Delivery</div><div class="why-text">Right to your doorstep, packed safely and delivered fast.</div></div>
+      <div class="why-card"><span class="why-icon">❤️</span><div class="why-title">Made with Love</div><div class="why-text">Every jar carries the warmth and soul of a mother's kitchen.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TESTIMONIALS ===== -->
+<div style="background:#0d0d0d;">
+<div class="testimonials" style="max-width:1100px;margin:0 auto;">
+  <div class="section-label">Happy Customers</div>
+  <h2 class="section-title">What People <span style="color:var(--yellow);font-style:italic;">Say</span></h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-text">Best mango pickle I've ever had! My mother-in-law couldn't believe it wasn't made at home. I've ordered 4 jars already this month.</div>
+      <div class="testi-author"><div class="testi-avatar">P</div><div><div class="testi-name">Priya Sharma</div><div class="testi-loc">⭐⭐⭐⭐⭐ · Hyderabad</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-text">The ginger oil is absolutely pure and strong. I use it for cooking and home remedies. ASBRAND is now my go-to brand!</div>
+      <div class="testi-author"><div class="testi-avatar">R</div><div><div class="testi-name">Raju Reddy</div><div class="testi-loc">⭐⭐⭐⭐⭐ · Vijayawada</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-text">Ordered the combo pack for my parents — they absolutely loved it! Delivery was super fast and packaging was very neat. Highly recommended!</div>
+      <div class="testi-author"><div class="testi-avatar">S</div><div><div class="testi-name">Suresh Kumar</div><div class="testi-loc">⭐⭐⭐⭐⭐ · Chennai</div></div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ===== ORDER FORM ===== -->
+<section class="order-section" id="order">
+  <div class="order-wrapper">
+    <div class="order-form">
+      <h2 class="form-title">Place Your Order 🛒</h2>
+      <p class="form-sub">Fill in below — we'll confirm on WhatsApp!</p>
+
+      <div class="form-row">
+        <label class="form-label">Your Name *</label>
+        <input type="text" id="f-name" class="form-input" placeholder="e.g. Priya Sharma" />
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label class="form-label">Phone / WhatsApp *</label>
+          <input type="tel" id="f-phone" class="form-input" placeholder="+91 9XXXXXXXXX" />
+        </div>
+        <div class="form-row">
+          <label class="form-label">Product *</label>
+          <select id="f-product" class="form-select">
+            <option value="">Select product…</option>
+            <option>Mango Pickle – Classic (₹180/250g)</option>
+            <option>Mango Pickle – Hot & Spicy (₹200/250g)</option>
+            <option>Combo Pack – Pickle + Oil (₹499)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label class="form-label">Quantity</label>
+          <select id="f-qty" class="form-select">
+            <option>1 unit</option>
+            <option>2 units</option>
+            <option>3 units</option>
+            <option>4 units</option>
+            <option>5+ units</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Preferred Delivery</label>
+          <select id="f-delivery" class="form-select">
+            <option>As soon as possible</option>
+            <option>Within 2 days</option>
+            <option>This week</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label class="form-label">Delivery Address *</label>
+        <textarea id="f-address" class="form-textarea" placeholder="House No., Street, City, Pincode…"></textarea>
+      </div>
+
+      <div class="form-row">
+        <label class="form-label">Special Instructions</label>
+        <input type="text" id="f-note" class="form-input" placeholder="e.g. Extra spicy, gift wrap, call before delivery…" />
+      </div>
+
+      <button class="submit-btn" onclick="submitOrder()">
+        <span class="wa-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </span>
+        Send Order via WhatsApp
+      </button>
+      <p class="form-note" style="text-align:center;margin-top:12px;">📲 This will open WhatsApp with your order pre-filled. We'll confirm & arrange delivery shortly!</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-logo">Amma Foods & Pickles</div>
+  <div class="footer-tagline">Made with Love • Tastes like Home</div>
+  <div class="footer-contact">
+    📞 <strong>9440743111</strong> &nbsp;|&nbsp;
+    🚚 Home Delivery Available &nbsp;|&nbsp;
+    🏪 Stall at SDPCL Employees
+  </div>
+  <div class="footer-copy">© 2025 Amma Foods & Pickles · All rights reserved</div>
+</footer>
+
+<!-- ===== CHATBOT ===== -->
+<div class="chat-launcher">
+  <div class="chat-bubble" onclick="toggleChat()">🤖<div class="chat-notif">1</div></div>
+</div>
+
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-avatar">👵</div>
+    <div class="chat-header-info">
+      <div class="chat-name">Amma's Assistant</div>
+      <div class="chat-status"><span class="dot-online"></span> Online now</div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages"></div>
+  <div class="chat-options" id="chatOptions"></div>
+  <div class="chat-input-row">
+    <input type="text" class="chat-input" id="chatInput" placeholder="Type a message…" onkeydown="if(event.key==='Enter') sendChatMsg()" />
+    <button class="chat-send" onclick="sendChatMsg()">➤</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ Order sent to WhatsApp! We'll confirm shortly 🎉</div>
+
+<script>
+// ===== ORDER FORM =====
+function openOrderWithProduct(prod) {
+  document.getElementById('f-product').value = prod;
+  document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+}
+
+function submitOrder() {
+  const name    = document.getElementById('f-name').value.trim();
+  const phone   = document.getElementById('f-phone').value.trim();
+  const product = document.getElementById('f-product').value;
+  const qty     = document.getElementById('f-qty').value;
+  const delivery= document.getElementById('f-delivery').value;
+  const address = document.getElementById('f-address').value.trim();
+  const note    = document.getElementById('f-note').value.trim();
+
+  if (!name)    { alert('Please enter your name'); return; }
+  if (!phone)   { alert('Please enter your WhatsApp number'); return; }
+  if (!product) { alert('Please select a product'); return; }
+  if (!address) { alert('Please enter your delivery address'); return; }
+
+  const msg =
+`🥭 *NEW ORDER — Amma Foods & Pickles*
+
+👤 *Name:* ${name}
+📱 *Phone:* ${phone}
+🛒 *Product:* ${product}
+📦 *Qty:* ${qty}
+🚚 *Delivery:* ${delivery}
+📍 *Address:* ${address}
+${note ? `📝 *Note:* ${note}` : ''}
+
+_Sent from website order form_`;
+
+  const url = `https://wa.me/919440743111?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+  showToast();
+}
+
+function showToast() {
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 4000);
+}
+
+// ===== CHATBOT =====
+const WA_NUMBER = '919440743111';
+let chatOpen = false;
+let chatState = { step: 'greeting', data: {} };
+
+const STEPS = {
+  greeting: {
+    msg: "🙏 Namaste! Welcome to *Amma Foods & Pickles*! 😊\n\nI'm here to help you order our delicious homemade pickles & ginger oil. What can I do for you?",
+    options: ['🛒 Place an Order', '📦 View Products', '📞 Contact Us', '🚚 Delivery Info']
+  }
+};
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  const win = document.getElementById('chatWindow');
+  if (chatOpen) {
+    win.classList.add('open');
+    document.querySelector('.chat-notif').style.display = 'none';
+    if (!document.getElementById('chatMessages').children.length) initChat();
+  } else {
+    win.classList.remove('open');
+  }
+}
+
+function initChat() {
+  botMsg(STEPS.greeting.msg);
+  setTimeout(() => showOptions(STEPS.greeting.options), 600);
+}
+
+function botMsg(text, delay = 0) {
+  setTimeout(() => {
+    const d = document.createElement('div');
+    d.className = 'msg bot';
+    const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    d.innerHTML = `<div class="msg-bubble">${text.replace(/\n/g,'<br>').replace(/\*([^*]+)\*/g,'<strong>$1</strong>')}</div><div class="msg-time">${now}</div>`;
+    document.getElementById('chatMessages').appendChild(d);
+    scrollChat();
+  }, delay);
+}
+
+function userMsg(text) {
+  const d = document.createElement('div');
+  d.className = 'msg user';
+  const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  d.innerHTML = `<div class="msg-bubble">${text}</div><div class="msg-time">${now}</div>`;
+  document.getElementById('chatMessages').appendChild(d);
+  scrollChat();
+}
+
+function showOptions(opts) {
+  const container = document.getElementById('chatOptions');
+  container.innerHTML = '';
+  opts.forEach(o => {
+    const b = document.createElement('button');
+    b.className = 'chat-opt-btn';
+    b.textContent = o;
+    b.onclick = () => handleOption(o);
+    container.appendChild(b);
+  });
+}
+
+function clearOptions() { document.getElementById('chatOptions').innerHTML = ''; }
+
+function scrollChat() {
+  const msgs = document.getElementById('chatMessages');
+  setTimeout(() => msgs.scrollTop = msgs.scrollHeight, 50);
+}
+
+function handleOption(opt) {
+  clearOptions();
+  userMsg(opt);
+
+  const o = opt.toLowerCase();
+
+  if (o.includes('order')) {
+    startOrderFlow();
+  } else if (o.includes('product') || o.includes('view')) {
+    botMsg("🛍️ Here's what we offer:\n\n🥭 *Mango Pickle – Classic* — ₹180/250g\n🌶️ *Mango Pickle – Hot & Spicy* — ₹200/250g\n🎁 *Combo Pack (Pickle + Oil)* — ₹499", 300);
+    setTimeout(() => { botMsg("Which one would you like? 😊", 900); showOptions(['🛒 Order Now', '🔙 Back to Menu']); }, 900);
+  } else if (o.includes('contact')) {
+    botMsg("📞 You can reach us at:\n\n📱 *WhatsApp: 9440743111*\n🕐 Available 9am – 8pm daily\n\nOr tap below to chat directly!", 300);
+    setTimeout(() => showOptions(['💬 Open WhatsApp', '🔙 Back to Menu']), 800);
+  } else if (o.includes('delivery')) {
+    botMsg("🚚 *Delivery Details:*\n\n✅ Home Delivery Available\n📍 Hyderabad & surrounding areas\n⏱️ Usually within 1–2 days\n💰 Delivery charges may apply based on location", 300);
+    setTimeout(() => showOptions(['🛒 Place an Order', '🔙 Back to Menu']), 800);
+  } else if (o.includes('whatsapp')) {
+    window.open(`https://wa.me/${WA_NUMBER}?text=Hi!%20I%20want%20to%20order%20from%20Amma%20Foods`, '_blank');
+    botMsg("📲 WhatsApp opened! You can chat with us there directly.", 300);
+    setTimeout(() => showOptions(['🛒 Place an Order', '🔙 Back to Menu']), 700);
+  } else if (o.includes('back') || o.includes('menu')) {
+    chatState = { step: 'greeting', data: {} };
+    botMsg("Sure! What else can I help you with? 😊", 300);
+    setTimeout(() => showOptions(STEPS.greeting.options), 700);
+  } else if (o.includes('confirm') && chatState.step === 'confirm') {
+    finalizeOrder();
+  } else if (o.includes('edit')) {
+    startOrderFlow();
+  } else {
+    // product selections during order
+    if (chatState.step === 'product') {
+      let map = { 'classic': 'Mango Pickle – Classic (₹180/250g)', 'spicy': 'Mango Pickle – Hot & Spicy (₹200/250g)', 'combo': 'Combo Pack – Pickle + Oil (₹499)' };
+      for (let k in map) { if (o.includes(k)) { chatState.data.product = map[k]; break; } }
+      askQty();
+    } else if (chatState.step === 'qty') {
+      chatState.data.qty = opt;
+      askName();
+    }
+  }
+}
+
+function startOrderFlow() {
+  chatState = { step: 'product', data: {} };
+  botMsg("🛒 Great! Let's place your order.\n\nWhich product would you like?", 400);
+  setTimeout(() => showOptions(['🥭 Classic Pickle', '🌶️ Hot & Spicy', '🎁 Combo Pack']), 900);
+}
+
+function askQty() {
+  chatState.step = 'qty';
+  botMsg(`👍 Great choice! How many would you like?`, 300);
+  setTimeout(() => showOptions(['1 unit', '2 units', '3 units', '4+ units']), 700);
+}
+
+function askName() {
+  chatState.step = 'name';
+  clearOptions();
+  botMsg("📝 Please type your *full name*:", 300);
+}
+
+function askPhone() {
+  chatState.step = 'phone';
+  botMsg("📱 What's your *WhatsApp number*?", 300);
+}
+
+function askAddress() {
+  chatState.step = 'address';
+  botMsg("📍 Please share your *delivery address* (House No., Street, City, Pincode):", 300);
+}
+
+function showSummary() {
+  chatState.step = 'confirm';
+  const d = chatState.data;
+  botMsg(`✅ *Order Summary:*\n\n🛒 *Product:* ${d.product}\n📦 *Qty:* ${d.qty}\n👤 *Name:* ${d.name}\n📱 *Phone:* ${d.phone}\n📍 *Address:* ${d.address}\n\nShall I send this to WhatsApp for confirmation?`, 400);
+  setTimeout(() => showOptions(['✅ Confirm & Send', '✏️ Edit Order']), 900);
+}
+
+function finalizeOrder() {
+  const d = chatState.data;
+  const msg =
+`🥭 *NEW ORDER — Amma Foods & Pickles* (Chatbot)
+
+👤 *Name:* ${d.name}
+📱 *Phone:* ${d.phone}
+🛒 *Product:* ${d.product}
+📦 *Qty:* ${d.qty}
+📍 *Address:* ${d.address}
+
+_Sent via chatbot_`;
+
+  clearOptions();
+  botMsg("🎉 *Order sent to WhatsApp!* We'll confirm your order shortly. Thank you! 🙏", 300);
+  setTimeout(() => { window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank'); }, 500);
+  setTimeout(() => showOptions(['🛒 Order Again', '🔙 Back to Menu']), 1200);
+  chatState = { step: 'done', data: {} };
+}
+
+function sendChatMsg() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  clearOptions();
+  userMsg(text);
+
+  if (chatState.step === 'name') {
+    chatState.data.name = text;
+    askPhone();
+  } else if (chatState.step === 'phone') {
+    chatState.data.phone = text;
+    askAddress();
+  } else if (chatState.step === 'address') {
+    chatState.data.address = text;
+    showSummary();
+  } else {
+    // generic reply
+    botMsg("😊 Thanks! Tap one of the options or type 'order' to place an order.", 400);
+    setTimeout(() => showOptions(STEPS.greeting.options), 700);
+  }
+}
+</script>
+</body>
+</html>
